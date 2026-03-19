@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - ELIPROGAMING</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>ELIPROGAMING</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#offers">Offers</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="search-icon" id="search-toggle">🔍</div>
+                <div class="cart-icon" id="cart-toggle">🛒 <span class="cart-count" id="cart-count">0</span></div>
+                <div class="hamburger" id="hamburger">☰</div>
+            </div>
+        </div>
+        <div class="search-bar" id="search-bar">
+            <input type="text" placeholder="Search games, accessories..." id="search-input">
+            <button id="search-btn">Search</button>
+        </div>
+    </nav>
+
+    <!-- Product Details Page -->
+    <main class="product-details-page">
+        <div class="container">
+            <div class="product-details" id="product-details">
+                <!-- Product details loaded by JavaScript -->
+                <div class="product-gallery">
+                    <div class="main-image" id="main-image">
+                        <div style="font-size: 8rem;">🎮</div>
+                    </div>
+                    <div class="thumbnail-images" id="thumbnail-images">
+                        <div class="thumbnail active">
+                            <div style="font-size: 3rem;">🎮</div>
+                        </div>
+                        <div class="thumbnail">
+                            <div style="font-size: 3rem;">🎯</div>
+                        </div>
+                        <div class="thumbnail">
+                            <div style="font-size: 3rem;">🕹️</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-info">
+                    <div class="product-header">
+                        <h1 class="product-title" id="product-title">Sample Game Title</h1>
+                        <div class="product-rating" id="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-text">(4.8) • 125 reviews</span>
+                        </div>
+                    </div>
+
+                    <div class="product-price-section">
+                        <div class="price-container">
+                            <span class="current-price" id="current-price">$49.99</span>
+                            <span class="old-price" id="old-price">$59.99</span>
+                            <span class="discount-badge" id="discount-badge">15% OFF</span>
+                        </div>
+                    </div>
+
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <strong>Platform:</strong> <span id="product-platform">PC</span>
+                        </div>
+                        <div class="meta-item">
+                            <strong>Genre:</strong> <span id="product-genre">RPG</span>
+                        </div>
+                        <div class="meta-item">
+                            <strong>Developer:</strong> <span id="product-developer">Sample Developer</span>
+                        </div>
+                        <div class="meta-item">
+                            <strong>Release Date:</strong> <span id="product-release">2023</span>
+                        </div>
+                    </div>
+
+                    <div class="product-description">
+                        <h3>Description</h3>
+                        <p id="product-description">An open-world, action-adventure RPG set in the dark future of Night City. Experience a gripping story filled with memorable characters and intense combat.</p>
+                    </div>
+
+                    <div class="product-features">
+                        <h3>Key Features</h3>
+                        <ul id="product-features">
+                            <li>Immersive open-world gameplay</li>
+                            <li>Deep character customization</li>
+                            <li>Stunning graphics and sound design</li>
+                            <li>Multiple endings based on choices</li>
+                        </ul>
+                    </div>
+
+                    <div class="product-stock">
+                        <span class="stock-status in-stock" id="stock-status">In Stock (15 available)</span>
+                    </div>
+
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" id="decrease-qty">-</button>
+                            <input type="number" id="product-quantity" value="1" min="1" max="10">
+                            <button class="quantity-btn" id="increase-qty">+</button>
+                        </div>
+                        <button class="btn-primary" id="add-to-cart-btn">Add to Cart</button>
+                        <button class="btn-secondary" id="buy-now-btn">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Products -->
+            <section class="related-products">
+                <h2>You Might Also Like</h2>
+                <div class="products-grid" id="related-products">
+                    <!-- Related products loaded by JavaScript -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ELIPROGAMING</h3>
+                    <p>Your ultimate destination for gaming excellence. Level up your gaming experience with us.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">📘</a>
+                        <a href="#" class="social-icon">🐦</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">🎥</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="register.html">Join Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li>📧 info@eliprogaming.com</li>
+                        <li>📞 +1 (555) 123-4567</li>
+                        <li>📍 123 Gaming Street, Game City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+                <p>&copy; 2024 ELIPROGAMING. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Product Details JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProductDetails();
+            initProductActions();
+        });
+
+        function loadProductDetails() {
+            // Get product ID from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id')) || 1;
+
+            // Sample product data (should match products.js)
+            const products = [
+                {
+                    id: 1,
+                    title: "Cyberpunk 2077",
+                    price: 49.99,
+                    oldPrice: 59.99,
+                    rating: 4.5,
+                    platform: "PC",
+                    genre: "RPG",
+                    developer: "CD Projekt RED",
+                    release: "2020",
+                    description: "An open-world, action-adventure RPG set in the dark future of Night City. Experience a gripping story filled with memorable characters and intense combat.",
+                    features: [
+                        "Immersive open-world gameplay",
+                        "Deep character customization",
+                        "Stunning graphics and sound design",
+                        "Multiple endings based on choices",
+                        "Extensive side missions and activities"
+                    ],
+                    stock: 15,
+                    image: "🎮"
+                }
+            ];
+
+            const product = products.find(p => p.id === productId) || products[0];
+
+            // Update page content
+            document.getElementById('product-title').textContent = product.title;
+            document.getElementById('current-price').textContent = `$${product.price}`;
+            document.getElementById('old-price').textContent = product.oldPrice ? `$${product.oldPrice}` : '';
+            document.getElementById('discount-badge').style.display = product.oldPrice ? 'inline-block' : 'none';
+            if (product.oldPrice) {
+                const discount = Math.round((1 - product.price / product.oldPrice) * 100);
+                document.getElementById('discount-badge').textContent = `${discount}% OFF`;
+            }
+            document.getElementById('product-platform').textContent = product.platform;
+            document.getElementById('product-genre').textContent = product.genre;
+            document.getElementById('product-developer').textContent = product.developer;
+            document.getElementById('product-release').textContent = product.release;
+            document.getElementById('product-description').textContent = product.description;
+
+            const featuresList = document.getElementById('product-features');
+            featuresList.innerHTML = '';
+            product.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.textContent = feature;
+                featuresList.appendChild(li);
+            });
+
+            document.getElementById('stock-status').textContent = `In Stock (${product.stock} available)`;
+            document.getElementById('main-image').innerHTML = `<div style="font-size: 8rem;">${product.image}</div>`;
+
+            // Load related products
+            loadRelatedProducts(productId);
+        }
+
+        function loadRelatedProducts(currentProductId) {
+            const relatedProducts = [
+                { id: 2, title: "Gaming Headset Pro", price: 89.99, image: "🎧" },
+                { id: 3, title: "Mechanical Keyboard RGB", price: 129.99, image: "⌨️" },
+                { id: 4, title: "PlayStation 5 Controller", price: 69.99, image: "🎯" }
+            ].filter(p => p.id !== currentProductId).slice(0, 3);
+
+            const relatedGrid = document.getElementById('related-products');
+            relatedGrid.innerHTML = '';
+
+            relatedProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-image">
+                        <div style="font-size: 4rem;">${product.image}</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.title}</h3>
+                        <div class="product-price">
+                            <span class="price">$${product.price}</span>
+                        </div>
+                        <div class="product-buttons">
+                            <button class="btn-primary btn-small" onclick="addToCart(${product.id})">Add to Cart</button>
+                            <button class="btn-secondary btn-small" onclick="viewProduct(${product.id})">View Details</button>
+                        </div>
+                    </div>
+                `;
+                relatedGrid.appendChild(card);
+            });
+        }
+
+        function initProductActions() {
+            const decreaseBtn = document.getElementById('decrease-qty');
+            const increaseBtn = document.getElementById('increase-qty');
+            const quantityInput = document.getElementById('product-quantity');
+            const addToCartBtn = document.getElementById('add-to-cart-btn');
+            const buyNowBtn = document.getElementById('buy-now-btn');
+
+            decreaseBtn.addEventListener('click', function() {
+                const current = parseInt(quantityInput.value);
+                if (current > 1) {
+                    quantityInput.value = current - 1;
+                }
+            });
+
+            increaseBtn.addEventListener('click', function() {
+                const current = parseInt(quantityInput.value);
+                if (current < 10) {
+                    quantityInput.value = current + 1;
+                }
+            });
+
+            quantityInput.addEventListener('change', function() {
+                const value = parseInt(this.value);
+                if (value < 1) this.value = 1;
+                if (value > 10) this.value = 10;
+            });
+
+            addToCartBtn.addEventListener('click', function() {
+                const quantity = parseInt(quantityInput.value);
+                const urlParams = new URLSearchParams(window.location.search);
+                const productId = parseInt(urlParams.get('id')) || 1;
+
+                // Add to cart logic (reuse from main.js)
+                addToCart(productId, quantity);
+            });
+
+            buyNowBtn.addEventListener('click', function() {
+                // Add to cart and redirect to checkout
+                addToCartBtn.click();
+                setTimeout(() => {
+                    window.location.href = 'checkout.html';
+                }, 500);
+            });
+        }
+
+        function addToCart(productId, quantity = 1) {
+            let cart = JSON.parse(localStorage.getItem('eliprogaming_cart')) || [];
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({ id: productId, quantity: quantity });
+            }
+
+            localStorage.setItem('eliprogaming_cart', JSON.stringify(cart));
+            updateCartCount();
+            showToast('Product added to cart!', 'success');
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('eliprogaming_cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCountElement = document.getElementById('cart-count');
+            if (cartCountElement) {
+                cartCountElement.textContent = totalItems;
+            }
+        }
+
+        function viewProduct(productId) {
+            window.location.href = `product-details.html?id=${productId}`;
+        }
+
+        function showToast(message, type = 'info') {
+            const toastContainer = document.querySelector('.toast-container') || document.getElementById('toast-container');
+            if (!toastContainer) {
+                const container = document.createElement('div');
+                container.id = 'toast-container';
+                container.className = 'toast-container';
+                document.body.appendChild(container);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+
+            document.getElementById('toast-container').appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // Initialize cart count on page load
+        updateCartCount();
+    </script>
+</body>
+</html>

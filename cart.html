@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - ELIPROGAMING</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>ELIPROGAMING</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#offers">Offers</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="search-icon" id="search-toggle">🔍</div>
+                <div class="cart-icon" id="cart-toggle">🛒 <span class="cart-count" id="cart-count">0</span></div>
+                <div class="hamburger" id="hamburger">☰</div>
+            </div>
+        </div>
+        <div class="search-bar" id="search-bar">
+            <input type="text" placeholder="Search games, accessories..." id="search-input">
+            <button id="search-btn">Search</button>
+        </div>
+    </nav>
+
+    <!-- Cart Page Content -->
+    <main class="cart-page" id="cart-page">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="section-title">Shopping Cart</h1>
+                <p>Review your items and proceed to checkout</p>
+            </div>
+
+            <div class="cart-content">
+                <div class="cart-items-section">
+                    <div class="cart-items-header">
+                        <h2>Your Items</h2>
+                    </div>
+                    <div class="cart-items" id="cart-items">
+                        <!-- Cart items loaded by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="cart-summary-section" id="cart-summary">
+                    <div class="cart-summary">
+                        <h2>Order Summary</h2>
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="cart-subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Tax (8%):</span>
+                            <span id="cart-tax">$0.00</span>
+                        </div>
+                        <div class="summary-row discount-row" id="discount-row" style="display: none;">
+                            <span>Discount:</span>
+                            <span id="cart-discount">-$0.00</span>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-row total-row">
+                            <span>Total:</span>
+                            <span id="cart-total">$0.00</span>
+                        </div>
+
+                        <div class="coupon-section">
+                            <label for="coupon-input">Have a coupon?</label>
+                            <div class="coupon-input-group">
+                                <input type="text" id="coupon-input" placeholder="Enter coupon code">
+                                <button class="btn-secondary" id="apply-coupon">Apply</button>
+                            </div>
+                        </div>
+
+                        <button class="btn-primary checkout-btn" id="checkout-btn">Proceed to Checkout</button>
+                        <a href="products.html" class="continue-shopping">Continue Shopping</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ELIPROGAMING</h3>
+                    <p>Your ultimate destination for gaming excellence. Level up your gaming experience with us.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">📘</a>
+                        <a href="#" class="social-icon">🐦</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">🎥</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="register.html">Join Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li>📧 info@eliprogaming.com</li>
+                        <li>📞 +1 (555) 123-4567</li>
+                        <li>📍 123 Gaming Street, Game City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+                <p>&copy; 2024 ELIPROGAMING. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

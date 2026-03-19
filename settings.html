@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - ELIPROGAMING</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Admin-specific styles */
+        .admin-dashboard {
+            display: flex;
+            min-height: 100vh;
+            background: var(--bg-primary);
+        }
+
+        .admin-sidebar {
+            width: 250px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 20px 0;
+        }
+
+        .admin-sidebar-header {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .admin-sidebar-header h2 {
+            color: var(--text-primary);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            margin: 0;
+        }
+
+        .admin-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .admin-nav-item {
+            margin-bottom: 5px;
+        }
+
+        .admin-nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .admin-nav-link:hover,
+        .admin-nav-link.active {
+            background: var(--bg-tertiary);
+            color: var(--accent-primary);
+            border-left-color: var(--accent-primary);
+        }
+
+        .admin-nav-icon {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .admin-main {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .admin-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-admin {
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn-admin:hover {
+            background: var(--accent-primary-hover);
+        }
+
+        .btn-admin.secondary {
+            background: var(--accent-secondary);
+        }
+
+        .btn-admin.secondary:hover {
+            background: var(--accent-secondary-hover);
+        }
+
+        .settings-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        .settings-sidebar {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .settings-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .settings-nav-item {
+            margin-bottom: 5px;
+        }
+
+        .settings-nav-link {
+            display: block;
+            padding: 12px 15px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .settings-nav-link:hover,
+        .settings-nav-link.active {
+            background: var(--accent-primary);
+            color: white;
+        }
+
+        .settings-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 30px;
+        }
+
+        .settings-section {
+            display: none;
+        }
+
+        .settings-section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--text-primary);
+            margin: 0 0 20px 0;
+            font-size: 1.5rem;
+        }
+
+        .section-description {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .settings-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .color-picker {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .color-input {
+            width: 50px;
+            height: 40px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .maintenance-mode {
+            background: rgba(244, 67, 54, 0.1);
+            border: 1px solid #f44336;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .maintenance-warning {
+            color: #f44336;
+            font-weight: 500;
+            margin: 0 0 10px 0;
+        }
+
+        .maintenance-text {
+            color: var(--text-secondary);
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .settings-container {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-dashboard">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <h2>ELIPROGAMING</h2>
+            </div>
+            <nav>
+                <ul class="admin-nav">
+                    <li class="admin-nav-item">
+                        <a href="admin.html" class="admin-nav-link">
+                            <span class="admin-nav-icon">📊</span>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="products.html" class="admin-nav-link">
+                            <span class="admin-nav-icon">🎮</span>
+                            Products
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="orders.html" class="admin-nav-link">
+                            <span class="admin-nav-icon">📦</span>
+                            Orders
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="users.html" class="admin-nav-link">
+                            <span class="admin-nav-icon">👥</span>
+                            Users
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="categories.html" class="admin-nav-link">
+                            <span class="admin-nav-icon">📂</span>
+                            Categories
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="offers.html" class="admin-nav-link">
+                            <span class="admin-nav-icon">🏷️</span>
+                            Offers
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="messages.html" class="admin-nav-link">
+                            <span class="admin-nav-icon">💬</span>
+                            Messages
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="settings.html" class="admin-nav-link active">
+                            <span class="admin-nav-icon">⚙️</span>
+                            Settings
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1 class="admin-title">Settings</h1>
+                <div class="admin-actions">
+                    <button class="btn-admin" onclick="saveAllSettings()">Save All Changes</button>
+                </div>
+            </header>
+
+            <!-- Settings Container -->
+            <div class="settings-container">
+                <!-- Settings Navigation -->
+                <div class="settings-sidebar">
+                    <nav>
+                        <ul class="settings-nav">
+                            <li class="settings-nav-item">
+                                <a class="settings-nav-link active" onclick="showSettingsSection('general')">General</a>
+                            </li>
+                            <li class="settings-nav-item">
+                                <a class="settings-nav-link" onclick="showSettingsSection('appearance')">Appearance</a>
+                            </li>
+                            <li class="settings-nav-item">
+                                <a class="settings-nav-link" onclick="showSettingsSection('email')">Email</a>
+                            </li>
+                            <li class="settings-nav-item">
+                                <a class="settings-nav-link" onclick="showSettingsSection('payment')">Payment</a>
+                            </li>
+                            <li class="settings-nav-item">
+                                <a class="settings-nav-link" onclick="showSettingsSection('shipping')">Shipping</a>
+                            </li>
+                            <li class="settings-nav-item">
+                                <a class="settings-nav-link" onclick="showSettingsSection('security')">Security</a>
+                            </li>
+                            <li class="settings-nav-item">
+                                <a class="settings-nav-link" onclick="showSettingsSection('maintenance')">Maintenance</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <!-- Settings Content -->
+                <div class="settings-content">
+                    <!-- General Settings -->
+                    <div class="settings-section active" id="general-section">
+                        <h2 class="section-title">General Settings</h2>
+                        <p class="section-description">Basic store information and configuration</p>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label" for="store-name">Store Name</label>
+                                <input type="text" class="form-input" id="store-name" value="ELIPROGAMING">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="store-email">Store Email</label>
+                                <input type="email" class="form-input" id="store-email" value="info@eliprogaming.com">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="store-phone">Store Phone</label>
+                                <input type="tel" class="form-input" id="store-phone" value="+1 (555) 123-4567">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="store-currency">Currency</label>
+                                <select class="form-select" id="store-currency">
+                                    <option value="USD" selected>USD ($)</option>
+                                    <option value="EUR">EUR (€)</option>
+                                    <option value="GBP">GBP (£)</option>
+                                    <option value="CAD">CAD (C$)</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="form-label" for="store-address">Store Address</label>
+                                <textarea class="form-textarea" id="store-address">123 Gaming Street
+Game City, GC 12345
+United States</textarea>
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="form-label" for="store-description">Store Description</label>
+                                <textarea class="form-textarea" id="store-description">Your ultimate destination for gaming excellence. Level up your gaming experience with us.</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Appearance Settings -->
+                    <div class="settings-section" id="appearance-section">
+                        <h2 class="section-title">Appearance Settings</h2>
+                        <p class="section-description">Customize the look and feel of your store</p>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Primary Color</label>
+                                <div class="color-picker">
+                                    <input type="color" class="color-input" id="primary-color" value="#007bff">
+                                    <span>#007bff</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Secondary Color</label>
+                                <div class="color-picker">
+                                    <input type="color" class="color-input" id="secondary-color" value="#6c757d">
+                                    <span>#6c757d</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="logo-url">Logo URL</label>
+                                <input type="url" class="form-input" id="logo-url" placeholder="https://...">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="favicon-url">Favicon URL</label>
+                                <input type="url" class="form-input" id="favicon-url" placeholder="https://...">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="theme">Theme</label>
+                                <select class="form-select" id="theme">
+                                    <option value="dark" selected>Dark Gaming</option>
+                                    <option value="light">Light</option>
+                                    <option value="auto">Auto (System)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="font-family">Font Family</label>
+                                <select class="form-select" id="font-family">
+                                    <option value="orbitron" selected>Orbitron</option>
+                                    <option value="arial">Arial</option>
+                                    <option value="helvetica">Helvetica</option>
+                                    <option value="times">Times New Roman</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Email Settings -->
+                    <div class="settings-section" id="email-section">
+                        <h2 class="section-title">Email Settings</h2>
+                        <p class="section-description">Configure email notifications and SMTP settings</p>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label" for="smtp-host">SMTP Host</label>
+                                <input type="text" class="form-input" id="smtp-host" placeholder="smtp.gmail.com">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="smtp-port">SMTP Port</label>
+                                <input type="number" class="form-input" id="smtp-port" value="587">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="smtp-username">SMTP Username</label>
+                                <input type="text" class="form-input" id="smtp-username" placeholder="your@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="smtp-password">SMTP Password</label>
+                                <input type="password" class="form-input" id="smtp-password">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="from-email">From Email</label>
+                                <input type="email" class="form-input" id="from-email" value="noreply@eliprogaming.com">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="from-name">From Name</label>
+                                <input type="text" class="form-input" id="from-name" value="ELIPROGAMING">
+                            </div>
+                        </div>
+
+                        <h3 style="margin-top: 30px; margin-bottom: 15px; color: var(--text-primary);">Email Notifications</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="email-order-confirm" checked>
+                                    <label for="email-order-confirm">Order Confirmation</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="email-order-shipped" checked>
+                                    <label for="email-order-shipped">Order Shipped</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="email-order-delivered" checked>
+                                    <label for="email-order-delivered">Order Delivered</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="email-new-user" checked>
+                                    <label for="email-new-user">New User Registration</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="email-contact-form" checked>
+                                    <label for="email-contact-form">Contact Form Messages</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="email-low-stock" checked>
+                                    <label for="email-low-stock">Low Stock Alerts</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Settings -->
+                    <div class="settings-section" id="payment-section">
+                        <h2 class="section-title">Payment Settings</h2>
+                        <p class="section-description">Configure payment gateways and options</p>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="paypal-enabled" checked>
+                                    <label for="paypal-enabled">Enable PayPal</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="stripe-enabled" checked>
+                                    <label for="stripe-enabled">Enable Stripe</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="cod-enabled">
+                                    <label for="cod-enabled">Enable Cash on Delivery</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="bank-transfer-enabled">
+                                    <label for="bank-transfer-enabled">Enable Bank Transfer</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="paypal-client-id">PayPal Client ID</label>
+                                <input type="text" class="form-input" id="paypal-client-id">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="stripe-public-key">Stripe Public Key</label>
+                                <input type="text" class="form-input" id="stripe-public-key">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="stripe-secret-key">Stripe Secret Key</label>
+                                <input type="password" class="form-input" id="stripe-secret-key">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="tax-rate">Tax Rate (%)</label>
+                                <input type="number" class="form-input" id="tax-rate" step="0.01" value="8.25">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shipping Settings -->
+                    <div class="settings-section" id="shipping-section">
+                        <h2 class="section-title">Shipping Settings</h2>
+                        <p class="section-description">Configure shipping rates and options</p>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="free-shipping-enabled" checked>
+                                    <label for="free-shipping-enabled">Enable Free Shipping</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="free-shipping-threshold">Free Shipping Threshold ($)</label>
+                                <input type="number" class="form-input" id="free-shipping-threshold" value="75" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="standard-shipping">Standard Shipping Rate ($)</label>
+                                <input type="number" class="form-input" id="standard-shipping" value="9.99" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="express-shipping">Express Shipping Rate ($)</label>
+                                <input type="number" class="form-input" id="express-shipping" value="19.99" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="international-shipping" checked>
+                                    <label for="international-shipping">Enable International Shipping</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="international-rate">International Rate (% of order)</label>
+                                <input type="number" class="form-input" id="international-rate" value="25" step="0.01">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Settings -->
+                    <div class="settings-section" id="security-section">
+                        <h2 class="section-title">Security Settings</h2>
+                        <p class="section-description">Configure security and privacy options</p>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="ssl-enabled" checked>
+                                    <label for="ssl-enabled">Enable SSL/HTTPS</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="two-factor-auth">
+                                    <label for="two-factor-auth">Require 2FA for Admin</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="session-timeout">Session Timeout (minutes)</label>
+                                <input type="number" class="form-input" id="session-timeout" value="60" min="15">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="max-login-attempts">Max Login Attempts</label>
+                                <input type="number" class="form-input" id="max-login-attempts" value="5" min="3">
+                            </div>
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="password-complexity" checked>
+                                    <label for="password-complexity">Require Strong Passwords</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="ip-whitelist">
+                                    <label for="ip-whitelist">Enable IP Whitelist</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Maintenance Settings -->
+                    <div class="settings-section" id="maintenance-section">
+                        <h2 class="section-title">Maintenance Settings</h2>
+                        <p class="section-description">Site maintenance and backup options</p>
+
+                        <div class="maintenance-mode" id="maintenance-notice" style="display: none;">
+                            <h4 class="maintenance-warning">⚠️ Maintenance Mode is Active</h4>
+                            <p class="maintenance-text">Your store is currently in maintenance mode. Customers will see a maintenance page.</p>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="maintenance-mode" onchange="toggleMaintenanceMode()">
+                                    <label for="maintenance-mode">Enable Maintenance Mode</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="maintenance-message">Maintenance Message</label>
+                                <textarea class="form-textarea" id="maintenance-message" rows="3">We're currently performing maintenance. We'll be back soon!</textarea>
+                            </div>
+                            <div class="form-group">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="auto-backup" checked>
+                                    <label for="auto-backup">Enable Automatic Backups</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="backup-frequency">Backup Frequency</label>
+                                <select class="form-select" id="backup-frequency">
+                                    <option value="daily">Daily</option>
+                                    <option value="weekly" selected>Weekly</option>
+                                    <option value="monthly">Monthly</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="last-backup">Last Backup</label>
+                                <input type="text" class="form-input" id="last-backup" value="2024-01-15 02:00 AM" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="backup-retention">Backup Retention (days)</label>
+                                <input type="number" class="form-input" id="backup-retention" value="30" min="7">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Actions -->
+                    <div class="settings-actions">
+                        <button class="btn-admin secondary" onclick="resetSettings()">Reset to Defaults</button>
+                        <button class="btn-admin" onclick="saveAllSettings()">Save All Settings</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="../js/admin.js"></script>
+    <script>
+        // Settings management specific JavaScript
+        let currentSection = 'general';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSettings();
+            setupColorPickers();
+        });
+
+        function showSettingsSection(sectionId) {
+            // Update navigation
+            document.querySelectorAll('.settings-nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update content
+            document.querySelectorAll('.settings-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId + '-section').classList.add('active');
+
+            currentSection = sectionId;
+        }
+
+        function loadSettings() {
+            // Load settings from localStorage or set defaults
+            const settings = getDefaultSettings();
+
+            // Apply settings to form fields
+            Object.keys(settings).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    if (element.type === 'checkbox') {
+                        element.checked = settings[key];
+                    } else {
+                        element.value = settings[key];
+                    }
+                }
+            });
+
+            // Update color displays
+            updateColorDisplays();
+        }
+
+        function getDefaultSettings() {
+            return {
+                'store-name': 'ELIPROGAMING',
+                'store-email': 'info@eliprogaming.com',
+                'store-phone': '+1 (555) 123-4567',
+                'store-currency': 'USD',
+                'store-address': '123 Gaming Street\nGame City, GC 12345\nUnited States',
+                'store-description': 'Your ultimate destination for gaming excellence. Level up your gaming experience with us.',
+                'primary-color': '#007bff',
+                'secondary-color': '#6c757d',
+                'theme': 'dark',
+                'font-family': 'orbitron',
+                'smtp-port': '587',
+                'from-email': 'noreply@eliprogaming.com',
+                'from-name': 'ELIPROGAMING',
+                'email-order-confirm': true,
+                'email-order-shipped': true,
+                'email-order-delivered': true,
+                'email-new-user': true,
+                'email-contact-form': true,
+                'email-low-stock': true,
+                'paypal-enabled': true,
+                'stripe-enabled': true,
+                'tax-rate': '8.25',
+                'free-shipping-enabled': true,
+                'free-shipping-threshold': '75',
+                'standard-shipping': '9.99',
+                'express-shipping': '19.99',
+                'international-shipping': true,
+                'international-rate': '25',
+                'ssl-enabled': true,
+                'session-timeout': '60',
+                'max-login-attempts': '5',
+                'password-complexity': true,
+                'maintenance-message': 'We\'re currently performing maintenance. We\'ll be back soon!',
+                'auto-backup': true,
+                'backup-frequency': 'weekly',
+                'backup-retention': '30'
+            };
+        }
+
+        function setupColorPickers() {
+            document.querySelectorAll('.color-input').forEach(input => {
+                input.addEventListener('input', updateColorDisplays);
+            });
+        }
+
+        function updateColorDisplays() {
+            document.querySelectorAll('.color-picker').forEach(picker => {
+                const input = picker.querySelector('.color-input');
+                const span = picker.querySelector('span');
+                span.textContent = input.value;
+            });
+        }
+
+        function toggleMaintenanceMode() {
+            const maintenanceMode = document.getElementById('maintenance-mode').checked;
+            const notice = document.getElementById('maintenance-notice');
+
+            if (maintenanceMode) {
+                notice.style.display = 'block';
+            } else {
+                notice.style.display = 'none';
+            }
+        }
+
+        function saveAllSettings() {
+            const settings = {};
+
+            // Collect all form values
+            document.querySelectorAll('input, select, textarea').forEach(element => {
+                if (element.id) {
+                    if (element.type === 'checkbox') {
+                        settings[element.id] = element.checked;
+                    } else {
+                        settings[element.id] = element.value;
+                    }
+                }
+            });
+
+            // Save to localStorage (in a real app, this would be an API call)
+            localStorage.setItem('eliprogaming_settings', JSON.stringify(settings));
+
+            showToast('Settings saved successfully!', 'success');
+        }
+
+        function resetSettings() {
+            if (confirm('Are you sure you want to reset all settings to defaults? This cannot be undone.')) {
+                localStorage.removeItem('eliprogaming_settings');
+                loadSettings();
+                showToast('Settings reset to defaults', 'success');
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const toastContainer = document.querySelector('.toast-container') || document.getElementById('toast-container');
+            if (!toastContainer) {
+                const container = document.createElement('div');
+                container.id = 'toast-container';
+                container.className = 'toast-container';
+                document.body.appendChild(container);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+
+            document.getElementById('toast-container').appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

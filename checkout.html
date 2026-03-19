@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - ELIPROGAMING</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>ELIPROGAMING</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#offers">Offers</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="search-icon" id="search-toggle">🔍</div>
+                <div class="cart-icon" id="cart-toggle">🛒 <span class="cart-count" id="cart-count">0</span></div>
+                <div class="hamburger" id="hamburger">☰</div>
+            </div>
+        </div>
+        <div class="search-bar" id="search-bar">
+            <input type="text" placeholder="Search games, accessories..." id="search-input">
+            <button id="search-btn">Search</button>
+        </div>
+    </nav>
+
+    <!-- Checkout Page Content -->
+    <main class="checkout-page">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="section-title">Checkout</h1>
+                <p>Complete your purchase</p>
+            </div>
+
+            <div class="checkout-content">
+                <div class="checkout-form-section">
+                    <form class="checkout-form" id="checkout-form">
+                        <!-- Billing Information -->
+                        <div class="form-section">
+                            <h2>Billing Information</h2>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="first-name">First Name *</label>
+                                    <input type="text" id="first-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="last-name">Last Name *</label>
+                                    <input type="text" id="last-name" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email" id="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number *</label>
+                                    <input type="tel" id="phone" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Street Address *</label>
+                                <input type="text" id="address" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">City *</label>
+                                    <input type="text" id="city" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="zip-code">ZIP Code *</label>
+                                    <input type="text" id="zip-code" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="country">Country *</label>
+                                <select id="country" required>
+                                    <option value="">Select Country</option>
+                                    <option value="us">United States</option>
+                                    <option value="ca">Canada</option>
+                                    <option value="uk">United Kingdom</option>
+                                    <option value="au">Australia</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Payment Information -->
+                        <div class="form-section">
+                            <h2>Payment Information</h2>
+                            <div class="payment-methods">
+                                <div class="payment-method">
+                                    <input type="radio" id="card-payment" name="payment-method" value="card" checked>
+                                    <label for="card-payment">
+                                        <span class="method-icon">💳</span>
+                                        Credit/Debit Card
+                                    </label>
+                                </div>
+                                <div class="payment-method">
+                                    <input type="radio" id="paypal-payment" name="payment-method" value="paypal">
+                                    <label for="paypal-payment">
+                                        <span class="method-icon">🅿️</span>
+                                        PayPal
+                                    </label>
+                                </div>
+                                <div class="payment-method">
+                                    <input type="radio" id="crypto-payment" name="payment-method" value="crypto">
+                                    <label for="crypto-payment">
+                                        <span class="method-icon">₿</span>
+                                        Cryptocurrency
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="payment-details" id="card-details">
+                                <div class="form-group">
+                                    <label for="card-number">Card Number *</label>
+                                    <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="expiry-date">Expiry Date *</label>
+                                        <input type="text" id="expiry-date" placeholder="MM/YY" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cvv">CVV *</label>
+                                        <input type="text" id="cvv" placeholder="123" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="card-name">Name on Card *</label>
+                                    <input type="text" id="card-name" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Shipping Options -->
+                        <div class="form-section">
+                            <h2>Shipping Options</h2>
+                            <div class="shipping-methods">
+                                <div class="shipping-method">
+                                    <input type="radio" id="standard-shipping" name="shipping" value="standard" checked>
+                                    <label for="standard-shipping">
+                                        <div class="shipping-info">
+                                            <span class="shipping-name">Standard Shipping</span>
+                                            <span class="shipping-time">5-7 business days</span>
+                                            <span class="shipping-price">$9.99</span>
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="shipping-method">
+                                    <input type="radio" id="express-shipping" name="shipping" value="express">
+                                    <label for="express-shipping">
+                                        <div class="shipping-info">
+                                            <span class="shipping-name">Express Shipping</span>
+                                            <span class="shipping-time">2-3 business days</span>
+                                            <span class="shipping-price">$19.99</span>
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="shipping-method">
+                                    <input type="radio" id="overnight-shipping" name="shipping" value="overnight">
+                                    <label for="overnight-shipping">
+                                        <div class="shipping-info">
+                                            <span class="shipping-name">Overnight Shipping</span>
+                                            <span class="shipping-time">1 business day</span>
+                                            <span class="shipping-price">$29.99</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="order-summary-section">
+                    <div class="order-summary">
+                        <h2>Order Summary</h2>
+                        <div class="order-items" id="order-items">
+                            <!-- Order items loaded by JavaScript -->
+                        </div>
+                        <div class="order-totals">
+                            <div class="summary-row">
+                                <span>Subtotal:</span>
+                                <span id="order-subtotal">$0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Shipping:</span>
+                                <span id="order-shipping">$9.99</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Tax:</span>
+                                <span id="order-tax">$0.00</span>
+                            </div>
+                            <div class="summary-row discount-row" id="order-discount-row" style="display: none;">
+                                <span>Discount:</span>
+                                <span id="order-discount">-$0.00</span>
+                            </div>
+                            <div class="summary-divider"></div>
+                            <div class="summary-row total-row">
+                                <span>Total:</span>
+                                <span id="order-total">$0.00</span>
+                            </div>
+                        </div>
+                        <button class="btn-primary place-order-btn" id="place-order-btn">Place Order</button>
+                        <div class="checkout-security">
+                            <div class="security-badge">
+                                <span class="security-icon">🔒</span>
+                                <span>Secure Checkout</span>
+                            </div>
+                            <p>Your payment information is encrypted and secure.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ELIPROGAMING</h3>
+                    <p>Your ultimate destination for gaming excellence. Level up your gaming experience with us.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">📘</a>
+                        <a href="#" class="social-icon">🐦</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">🎥</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="register.html">Join Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li>📧 info@eliprogaming.com</li>
+                        <li>📞 +1 (555) 123-4567</li>
+                        <li>📍 123 Gaming Street, Game City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+                <p>&copy; 2024 ELIPROGAMING. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Checkout JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCheckoutData();
+            initCheckoutForm();
+            initPaymentMethods();
+            initShippingMethods();
+        });
+
+        function loadCheckoutData() {
+            // Load cart items for order summary
+            const cart = JSON.parse(localStorage.getItem('eliprogaming_cart')) || [];
+            const orderItems = document.getElementById('order-items');
+
+            if (cart.length === 0) {
+                window.location.href = 'cart.html';
+                return;
+            }
+
+            // Sample products data (should match other files)
+            const products = [
+                { id: 1, title: "Cyberpunk 2077", price: 49.99, image: "🎮" },
+                { id: 2, title: "PlayStation 5 Controller", price: 69.99, image: "🎯" },
+                { id: 3, title: "Gaming Headset Pro", price: 89.99, image: "🎧" },
+                { id: 4, title: "Steam Gift Card $50", price: 50.00, image: "🎁" },
+                { id: 5, title: "The Last of Us Part II", price: 39.99, image: "🕹️" }
+            ];
+
+            let subtotal = 0;
+            orderItems.innerHTML = '';
+
+            cart.forEach(cartItem => {
+                const product = products.find(p => p.id === cartItem.id);
+                if (product) {
+                    const itemTotal = product.price * cartItem.quantity;
+                    subtotal += itemTotal;
+
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'order-item';
+                    itemDiv.innerHTML = `
+                        <div class="order-item-image">
+                            <div style="font-size: 2rem;">${product.image}</div>
+                        </div>
+                        <div class="order-item-details">
+                            <h4>${product.title}</h4>
+                            <p>Quantity: ${cartItem.quantity}</p>
+                        </div>
+                        <div class="order-item-price">
+                            $${itemTotal.toFixed(2)}
+                        </div>
+                    `;
+                    orderItems.appendChild(itemDiv);
+                }
+            });
+
+            updateOrderTotals(subtotal);
+        }
+
+        function updateOrderTotals(subtotal) {
+            const shipping = parseFloat(document.querySelector('input[name="shipping"]:checked').value === 'standard' ? 9.99 :
+                          document.querySelector('input[name="shipping"]:checked').value === 'express' ? 19.99 : 29.99);
+            const tax = (subtotal + shipping) * 0.08;
+            const discount = JSON.parse(localStorage.getItem('cart_discount')) || { amount: 0 };
+            const total = subtotal + shipping + tax - discount.amount;
+
+            document.getElementById('order-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('order-shipping').textContent = `$${shipping.toFixed(2)}`;
+            document.getElementById('order-tax').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('order-total').textContent = `$${total.toFixed(2)}`;
+
+            if (discount.amount > 0) {
+                document.getElementById('order-discount-row').style.display = 'flex';
+                document.getElementById('order-discount').textContent = `-$${discount.amount.toFixed(2)}`;
+            }
+        }
+
+        function initCheckoutForm() {
+            const form = document.getElementById('checkout-form');
+            const placeOrderBtn = document.getElementById('place-order-btn');
+
+            // Form validation
+            form.addEventListener('input', function(e) {
+                validateField(e.target);
+            });
+
+            // Card number formatting
+            document.getElementById('card-number').addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+                let formattedValue = '';
+                for (let i = 0; i < value.length; i++) {
+                    if (i > 0 && i % 4 === 0) {
+                        formattedValue += ' ';
+                    }
+                    formattedValue += value[i];
+                }
+                e.target.value = formattedValue;
+            });
+
+            // Expiry date formatting
+            document.getElementById('expiry-date').addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length >= 2) {
+                    value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                }
+                e.target.value = value;
+            });
+
+            placeOrderBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (validateCheckoutForm()) {
+                    processOrder();
+                }
+            });
+        }
+
+        function validateField(field) {
+            const value = field.value.trim();
+            let isValid = true;
+            let message = '';
+
+            switch (field.id) {
+                case 'first-name':
+                case 'last-name':
+                    if (!value) {
+                        isValid = false;
+                        message = 'This field is required';
+                    } else if (value.length < 2) {
+                        isValid = false;
+                        message = 'Must be at least 2 characters';
+                    }
+                    break;
+                case 'email':
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!value) {
+                        isValid = false;
+                        message = 'Email is required';
+                    } else if (!emailRegex.test(value)) {
+                        isValid = false;
+                        message = 'Please enter a valid email';
+                    }
+                    break;
+                case 'phone':
+                    if (!value) {
+                        isValid = false;
+                        message = 'Phone number is required';
+                    } else if (!/^\+?[\d\s\-\(\)]+$/.test(value)) {
+                        isValid = false;
+                        message = 'Please enter a valid phone number';
+                    }
+                    break;
+                case 'card-number':
+                    if (!value) {
+                        isValid = false;
+                        message = 'Card number is required';
+                    } else if (value.replace(/\s/g, '').length < 13) {
+                        isValid = false;
+                        message = 'Please enter a valid card number';
+                    }
+                    break;
+                case 'expiry-date':
+                    if (!value) {
+                        isValid = false;
+                        message = 'Expiry date is required';
+                    } else if (!/^\d{2}\/\d{2}$/.test(value)) {
+                        isValid = false;
+                        message = 'Please use MM/YY format';
+                    }
+                    break;
+                case 'cvv':
+                    if (!value) {
+                        isValid = false;
+                        message = 'CVV is required';
+                    } else if (value.length < 3) {
+                        isValid = false;
+                        message = 'CVV must be 3-4 digits';
+                    }
+                    break;
+            }
+
+            if (isValid) {
+                field.classList.remove('error');
+                field.classList.add('valid');
+            } else {
+                field.classList.remove('valid');
+                field.classList.add('error');
+                showFieldError(field, message);
+            }
+
+            return isValid;
+        }
+
+        function validateCheckoutForm() {
+            const requiredFields = [
+                'first-name', 'last-name', 'email', 'phone', 'address', 'city', 'zip-code', 'country'
+            ];
+
+            let isValid = true;
+
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (!validateField(field)) {
+                    isValid = false;
+                }
+            });
+
+            // Validate payment fields if card payment is selected
+            if (document.getElementById('card-payment').checked) {
+                const paymentFields = ['card-number', 'expiry-date', 'cvv', 'card-name'];
+                paymentFields.forEach(fieldId => {
+                    const field = document.getElementById(fieldId);
+                    if (!validateField(field)) {
+                        isValid = false;
+                    }
+                });
+            }
+
+            return isValid;
+        }
+
+        function showFieldError(field, message) {
+            let errorElement = field.parentNode.querySelector('.field-error');
+            if (!errorElement) {
+                errorElement = document.createElement('div');
+                errorElement.className = 'field-error';
+                field.parentNode.appendChild(errorElement);
+            }
+            errorElement.textContent = message;
+        }
+
+        function initPaymentMethods() {
+            const paymentMethods = document.querySelectorAll('input[name="payment-method"]');
+
+            paymentMethods.forEach(method => {
+                method.addEventListener('change', function() {
+                    const cardDetails = document.getElementById('card-details');
+                    if (this.value === 'card') {
+                        cardDetails.style.display = 'block';
+                    } else {
+                        cardDetails.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        function initShippingMethods() {
+            const shippingMethods = document.querySelectorAll('input[name="shipping"]');
+
+            shippingMethods.forEach(method => {
+                method.addEventListener('change', function() {
+                    updateOrderTotals(parseFloat(document.getElementById('order-subtotal').textContent.replace('$', '')));
+                });
+            });
+        }
+
+        function processOrder() {
+            const placeOrderBtn = document.getElementById('place-order-btn');
+            const originalText = placeOrderBtn.textContent;
+
+            placeOrderBtn.disabled = true;
+            placeOrderBtn.innerHTML = '<span class="loading-spinner"></span> Processing...';
+
+            // Simulate order processing
+            setTimeout(() => {
+                // Clear cart
+                localStorage.removeItem('eliprogaming_cart');
+                localStorage.removeItem('cart_discount');
+
+                // Show success message
+                showToast('Order placed successfully! Thank you for shopping with ELIPROGAMING.', 'success');
+
+                // Redirect to order confirmation page (or home)
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+            }, 3000);
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('eliprogaming_cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCountElement = document.getElementById('cart-count');
+            if (cartCountElement) {
+                cartCountElement.textContent = totalItems;
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const toastContainer = document.querySelector('.toast-container') || document.getElementById('toast-container');
+            if (!toastContainer) {
+                const container = document.createElement('div');
+                container.id = 'toast-container';
+                container.className = 'toast-container';
+                document.body.appendChild(container);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+
+            document.getElementById('toast-container').appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // Initialize cart count on page load
+        updateCartCount();
+    </script>
+</body>
+</html>

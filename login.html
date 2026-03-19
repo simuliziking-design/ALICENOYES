@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ELIPROGAMING</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>ELIPROGAMING</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#offers">Offers</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="active">Login</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="search-icon" id="search-toggle">🔍</div>
+                <div class="cart-icon" id="cart-toggle">🛒 <span class="cart-count" id="cart-count">0</span></div>
+                <div class="hamburger" id="hamburger">☰</div>
+            </div>
+        </div>
+        <div class="search-bar" id="search-bar">
+            <input type="text" placeholder="Search games, accessories..." id="search-input">
+            <button id="search-btn">Search</button>
+        </div>
+    </nav>
+
+    <!-- Login Page Content -->
+    <main class="auth-page">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-form-section">
+                    <div class="auth-header">
+                        <h1>Welcome Back</h1>
+                        <p>Sign in to your ELIPROGAMING account</p>
+                    </div>
+
+                    <form class="auth-form" id="login-form">
+                        <div class="form-group">
+                            <label for="login-email">Email Address</label>
+                            <input type="email" id="login-email" placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <div class="password-input-group">
+                                <input type="password" id="login-password" placeholder="Enter your password" required>
+                                <button type="button" class="password-toggle" id="toggle-login-password" title="Toggle password visibility">👁️</button>
+                            </div>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="remember-me">
+                                <span class="checkmark"></span>
+                                Remember me
+                            </label>
+                            <a href="#" id="forgot-password-link" class="forgot-password">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" class="btn-primary auth-submit-btn">Sign In</button>
+                    </form>
+
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a href="register.html" class="auth-link">Sign up here</a></p>
+                    </div>
+                </div>
+
+                <div class="auth-image-section">
+                    <div class="auth-image">
+                        <div class="gaming-elements">
+                            <div class="floating-element gamepad">🎮</div>
+                            <div class="floating-element headset">🎧</div>
+                            <div class="floating-element trophy">🏆</div>
+                            <div class="floating-element controller">🎯</div>
+                        </div>
+                        <div class="auth-image-text">
+                            <h2>Level Up Your Gaming</h2>
+                            <p>Join thousands of gamers who trust ELIPROGAMING for their gaming needs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Forgot Password Form (Hidden by default) -->
+            <div class="forgot-password-form" id="forgot-password-form" style="display: none;">
+                <div class="auth-form-section">
+                    <div class="auth-header">
+                        <h1>Reset Password</h1>
+                        <p>Enter your email address and we'll send you a link to reset your password.</p>
+                    </div>
+
+                    <form class="auth-form" id="forgot-password-form-element">
+                        <div class="form-group">
+                            <label for="forgot-email">Email Address</label>
+                            <input type="email" id="forgot-email" placeholder="Enter your email" required>
+                        </div>
+
+                        <button type="submit" class="btn-primary auth-submit-btn">Send Reset Link</button>
+                        <button type="button" class="btn-secondary" onclick="document.getElementById('login-form').style.display='block'; document.getElementById('forgot-password-form').style.display='none';">Back to Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ELIPROGAMING</h3>
+                    <p>Your ultimate destination for gaming excellence. Level up your gaming experience with us.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">📘</a>
+                        <a href="#" class="social-icon">🐦</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">🎥</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="register.html">Join Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li>📧 info@eliprogaming.com</li>
+                        <li>📞 +1 (555) 123-4567</li>
+                        <li>📍 123 Gaming Street, Game City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+                <p>&copy; 2024 ELIPROGAMING. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
